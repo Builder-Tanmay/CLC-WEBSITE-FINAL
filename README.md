@@ -12,6 +12,9 @@ Modern, responsive, multipage React.js web application for **Child Learning Cent
   - `/centres` — Interactive directory of all 6 clinical locations with area filtering (Navi Mumbai, Mumbai/Thane, Other), Google Maps directions, and direct calling.
   - `/reviews` — Testimonials, Google 4.8/5 rating showcases, and parent milestone stories.
   - `/contact` — Dedicated booking & contact page with full interactive WhatsApp booking form.
+  - `/parents-corner` — Parent information and frequently asked questions.
+  - `/careers` — Careers enquiries and available application tracks.
+  - `/centre-reviews` — Centre-specific review information.
 - **Global Modals & State Management**:
   - `ModalContext` enables triggering the **Booking Modal** or **YouTube Video Player Modal** from any page, button, or card with one click, including automatic pre-selection of the requested therapy!
 - **Interactive WhatsApp Enquiry Generator**:

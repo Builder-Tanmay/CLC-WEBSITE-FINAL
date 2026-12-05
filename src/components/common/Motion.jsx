@@ -9,6 +9,10 @@ export function useInView(opts = OPTS) {
   useEffect(() => {
     const el = ref.current;
     if (!el || seen) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setSeen(true);
+      return undefined;
+    }
     if (!('IntersectionObserver' in window)) {
       setSeen(true);
       return undefined;
@@ -63,21 +67,3 @@ export function SplitText({ text, as: Tag = 'h2', className = '', delay = 0 }) {
   );
 }
 
-/** Slow parallax on the hero photo (writes --py on .hero__bg). */
-export function useHeroParallax() {
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const el = document.querySelector('.hero__bg');
-    if (!el) return undefined;
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => el.style.setProperty('--py', `${Math.min(window.scrollY * 0.25, 220)}px`));
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-}

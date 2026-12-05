@@ -46,36 +46,15 @@ export default function ReviewsPage() {
       {/* Reviews Grid */}
       <section className="section pt-4">
         <div className="container">
-          <div className="row g-4">
-            {reviews.map((rev) => (
-              <div key={rev.id} className="col-md-6 col-lg-4">
-                <ReviewCard review={rev} />
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-5 p-4 rounded-4 bg-white border border-light-subtle shadow-sm text-center">
-            <div className="mb-3">
-              <span className="review__stars fs-4" aria-label="5 stars">
-                <i className="bi bi-star-fill text-warning me-1"></i>
-                <i className="bi bi-star-fill text-warning me-1"></i>
-                <i className="bi bi-star-fill text-warning me-1"></i>
-                <i className="bi bi-star-fill text-warning me-1"></i>
-                <i className="bi bi-star-fill text-warning"></i>
-              </span>
+          {reviews.length > 0 ? (
+            <div className="row g-4">
+              {reviews.map((rev) => (
+                <div key={rev.id} className="col-md-6 col-lg-4">
+                  <ReviewCard review={rev} />
+                </div>
+              ))}
             </div>
-            <h3 className="h5 mb-2">Rated 4.8 / 5 Across Maharashtra on Google</h3>
-            <p className="text-muted mb-4 max-w-600 mx-auto">
-              Our greatest satisfaction is seeing children laugh, communicate clearly, and take confident steps in their everyday routines.
-            </p>
-            <button
-              type="button"
-              className="btn btn-clc"
-              onClick={() => openBooking()}
-            >
-              Start your child's journey with us
-            </button>
-          </div>
+          ) : null}
         </div>
       </section>
     </main>

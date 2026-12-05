@@ -1,5 +1,5 @@
-﻿import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ModalProvider } from './context/ModalContext';
 
 import TopBar from './components/layout/TopBar';
@@ -10,50 +10,70 @@ import MobileActionBar from './components/layout/MobileActionBar';
 import BookingModal from './components/common/BookingModal';
 import VideoModal from './components/common/VideoModal';
 import ScrollToTop from './components/common/ScrollToTop';
-import ScrollProgress from './components/common/ScrollProgress';
 import ToTopButton from './components/common/ToTopButton';
+import useDocumentMeta from './hooks/useDocumentMeta';
 
 import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import ServicesPage from './pages/ServicesPage';
-import HowItWorksPage from './pages/HowItWorksPage';
-import CentresPage from './pages/CentresPage';
-import ParentsCornerPage from './pages/ParentsCornerPage';
-import ReviewsPage from './pages/ReviewsPage';
-import ContactPage from './pages/ContactPage';
-import NotFoundPage from './pages/NotFoundPage';
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage'));
+const CentresPage = lazy(() => import('./pages/CentresPage'));
+const ParentsCornerPage = lazy(() => import('./pages/ParentsCornerPage'));
+const ReviewsPage = lazy(() => import('./pages/ReviewsPage'));
+const CareersPage = lazy(() => import('./pages/CareersPage'));
+const CentreReviewsPage = lazy(() => import('./pages/CentreReviewsPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
-export default function App() {
+function AppShell() {
+  const { pathname } = useLocation();
+  useDocumentMeta(pathname);
+
+  useEffect(() => {
+    document.documentElement.classList.add('js');
+  }, []);
+
   return (
-    <Router>
-      <ModalProvider>
+    <ModalProvider>
         <a className="skip-link" href="#main">
           Skip to main content
         </a>
-        <ScrollProgress />
         <ScrollToTop />
         <TopBar />
         <Header />
 
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/therapies" element={<ServicesPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/how-it-works" element={<HowItWorksPage />} />
-          <Route path="/centres" element={<CentresPage />} />
-          <Route path="/parents-corner" element={<ParentsCornerPage />} />
-          <Route path="/reviews" element={<ReviewsPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={<div className="page-loading" aria-live="polite">Loading...</div>}>
+          <div className="route-shell" key={pathname}>
+            <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/therapies" element={<ServicesPage />} />
+            <Route path="/services" element={<Navigate to="/therapies" replace />} />
+            <Route path="/how-it-works" element={<HowItWorksPage />} />
+            <Route path="/centres" element={<CentresPage />} />
+            <Route path="/parents-corner" element={<ParentsCornerPage />} />
+            <Route path="/reviews" element={<ReviewsPage />} />
+            <Route path="/careers" element={<CareersPage />} />
+            <Route path="/centre-reviews" element={<CentreReviewsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </div>
+        </Suspense>
 
         <Footer />
         <MobileActionBar />
         <BookingModal />
         <VideoModal />
         <ToTopButton />
-      </ModalProvider>
+    </ModalProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <AppShell />
     </Router>
   );
 }

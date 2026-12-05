@@ -14,7 +14,7 @@ import ReviewCard from '../components/ui/ReviewCard';
 import Timeline from '../components/ui/Timeline';
 import Faq from '../components/ui/Faq';
 import BookingForm from '../components/forms/BookingForm';
-import Reveal, { SplitText, useHeroParallax } from '../components/common/Motion';
+import Reveal, { SplitText } from '../components/common/Motion';
 
 const HERO_WORDS = 'Every child has potential. We help build the bridge to it.'.split(' ');
 const ROTATE = ['speech', 'movement', 'sensory needs', 'attention', 'learning'];
@@ -48,7 +48,6 @@ export default function HomePage() {
   const { openBooking, openVideo } = useModal();
   const [centreFilter, setCentreFilter] = useState('all');
   const [ri, setRi] = useState(0);
-  useHeroParallax();
 
   useEffect(() => {
     const t = setInterval(() => setRi((i) => (i + 1) % ROTATE.length), 2600);
@@ -83,11 +82,11 @@ export default function HomePage() {
         <div className="container position-relative">
           <div className="row align-items-center g-4 g-lg-5">
             <div className="col-lg-7 col-xl-8">
-              <p className="hero__note">13+ years of compassionate child rehabilitation</p>
+              <p className="hero__note">Pediatric therapy in Maharashtra</p>
               <h1>
                 {HERO_WORDS.map((w, i) => (
                   <React.Fragment key={i}>
-                    <span className={`w${w === 'potential.' ? ' hl' : ''}`} style={{ '--i': i }}>
+                    <span className="w" style={{ '--i': i }}>
                       {w}
                     </span>{' '}
                   </React.Fragment>
@@ -191,10 +190,12 @@ export default function HomePage() {
                 <div className="about-frame">
                   <img src="/assets/team/team-1.jpg" alt="The CLC therapy team together at a centre" />
                 </div>
-                <div className="float-badge" aria-hidden="true">
-                  <strong>{statsData[0].value}+</strong>
-                  <span>years of care</span>
-                </div>
+                {statsData[0] && (
+                  <div className="float-badge" aria-hidden="true">
+                    <strong>{statsData[0].value}+</strong>
+                    <span>years of care</span>
+                  </div>
+                )}
               </div>
             </Reveal>
             <Reveal variant="right" className="col-lg-6 about-copy">
@@ -367,13 +368,15 @@ export default function HomePage() {
           <SectionHead title="What parents say">
             Words from families whose children have made progress with CLC.
           </SectionHead>
-          <div className="row g-4">
-            {reviews.map((rev, i) => (
-              <Reveal key={rev.id} className="col-md-6 col-lg-4" delay={i * 110}>
-                <ReviewCard review={rev} />
-              </Reveal>
-            ))}
-          </div>
+          {reviews.length > 0 && (
+            <div className="row g-4">
+              {reviews.map((rev, i) => (
+                <Reveal key={rev.id} className="col-md-6 col-lg-4" delay={i * 110}>
+                  <ReviewCard review={rev} />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

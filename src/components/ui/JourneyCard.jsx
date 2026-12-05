@@ -17,7 +17,6 @@ export default function JourneyCard({ item }) {
       }}
       style={{ cursor: 'pointer' }}
     >
-      <div className="journey-notch"></div>
       <div>
         <div className="journey-card-top">
           <div className={`journey-icon-wrap journey-icon-wrap--${item.modifier}`}>

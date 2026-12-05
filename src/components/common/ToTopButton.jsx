@@ -13,11 +13,14 @@ export default function ToTopButton() {
   }, []);
 
   const scrollToTop = () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: reduceMotion ? 'auto' : 'smooth'
     });
   };
+
+  if (!isShown) return null;
 
   return (
     <button

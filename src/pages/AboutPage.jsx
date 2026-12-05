@@ -9,7 +9,7 @@ import TeamCard from '../components/ui/TeamCard';
 import JourneyCard from '../components/ui/JourneyCard';
 import StatsCounter from '../components/ui/StatsCounter';
 import Timeline from '../components/ui/Timeline';
-import Reveal, { SplitText, useHeroParallax } from '../components/common/Motion';
+import Reveal, { SplitText } from '../components/common/Motion';
 
 function SectionHead({ title, children }) {
   return (
@@ -22,7 +22,6 @@ function SectionHead({ title, children }) {
 
 export default function AboutPage() {
   const { openBooking } = useModal();
-  useHeroParallax();
 
   const areas = [...new Set(centres.map((c) => c.area))];
   const milestones = [
@@ -38,7 +37,7 @@ export default function AboutPage() {
     },
     {
       kicker: 'Today',
-      title: `${statsData[1].value.toLocaleString('en-IN')}+ children supported`,
+      title: 'Children and families across Maharashtra',
       desc: 'Families come to us for help with speech, sensory needs, motor skills, attention and learning.'
     }
   ];
@@ -69,7 +68,7 @@ export default function AboutPage() {
             ))}
           </h1>
           <p className="hero__lead">
-            Founded in 2013, CLC has helped over 6,000 children across Maharashtra unlock their natural developmental strengths in a welcoming, family-focused clinic setting.
+            Founded in 2013, CLC provides child development therapy across Maharashtra.
           </p>
           <div className="hero__actions">
             <button type="button" className="btn btn-clc btn-lg-clc" onClick={() => openBooking()}>
@@ -121,7 +120,7 @@ export default function AboutPage() {
             <Reveal variant="right" className="col-lg-6 about-copy">
               <h2>A joined-up, multidisciplinary approach</h2>
               <p>
-                We started CLC because we believe a developmental delay is not a permanent barrier. Occupational therapists, speech-language pathologists and remedial educators work together under one roof, so your child gets one holistic care plan instead of disconnected visits.
+                Occupational therapists, speech-language pathologists and remedial educators work together under one roof. Each child receives an evaluation and a plan for the needs identified in that evaluation.
               </p>
               <p>
                 Every plan is built around the child's strengths and learning profile. Therapy happens through purposeful play that your child enjoys, which builds real confidence.

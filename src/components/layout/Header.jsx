@@ -1,11 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useModal } from '../../context/ModalContext';
 import MobileMenu from './MobileMenu';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const dropdownRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
   const { openBooking } = useModal();
 
   useEffect(() => {
@@ -16,6 +20,47 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (location.pathname !== '/careers') setOpenDropdown(null);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const handlePointer = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) setOpenDropdown(null);
+    };
+    const handleKey = (event) => {
+      if (event.key === 'Escape' && openDropdown) {
+        const trigger = dropdownRef.current?.querySelector(`[data-dropdown="${openDropdown}"]`);
+        setOpenDropdown(null);
+        trigger?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', handlePointer);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointer);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [openDropdown]);
+
+  const reviewsActive = ['/reviews', '/centre-reviews'].includes(location.pathname);
+  const careersActive = location.pathname === '/careers';
+
+  const dropdownItems = {
+    reviews: [
+      { label: 'All Reviews', to: '/reviews' },
+      { label: 'Centre Wise Reviews', to: '/centre-reviews' }
+    ],
+    careers: [
+      { label: 'Apply for a Job', to: '/careers#apply-job', hash: '#apply-job' },
+      { label: 'Observership', to: '/careers#observership', hash: '#observership' },
+      { label: 'Internship', to: '/careers#internship', hash: '#internship' },
+      { label: 'Career in Child Development', to: '/careers#child-development', hash: '#child-development' },
+      { label: 'Career in Counselling', to: '/careers#counselling', hash: '#counselling' },
+      { label: 'Career in Mental Health', to: '/careers#mental-health', hash: '#mental-health' }
+    ]
+  };
 
   return (
     <>
@@ -31,7 +76,7 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="site-nav d-none d-xl-flex" aria-label="Main">
+          <nav ref={dropdownRef} className="site-nav d-none d-xl-flex" aria-label="Main">
             <NavLink
               to="/"
               className={({ isActive }) => (isActive ? 'is-active' : '')}
@@ -69,18 +114,68 @@ export default function Header() {
             >
               Parent's Corner
             </NavLink>
-            <NavLink
-              to="/reviews"
-              className={({ isActive }) => (isActive ? 'is-active' : '')}
+            <div
+              className={`nav-dropdown${openDropdown === 'reviews' ? ' is-open' : ''}`}
+              onMouseEnter={() => setOpenDropdown('reviews')}
+              onMouseLeave={() => setOpenDropdown(null)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null);
+              }}
             >
-              Reviews
-            </NavLink>
-            <NavLink
-              to="/contact"
-              className={({ isActive }) => (isActive ? 'is-active' : '')}
+              <button
+                type="button"
+                className={`nav-dropdown__trigger${reviewsActive ? ' is-active' : ''}`}
+                aria-haspopup="true"
+                aria-expanded={openDropdown === 'reviews'}
+                data-dropdown="reviews"
+                onClick={() => setOpenDropdown(openDropdown === 'reviews' ? null : 'reviews')}
+              >
+                Reviews <i className="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+              <div className="nav-dropdown__panel">
+                {dropdownItems.reviews.map((item) => (
+                  <NavLink key={item.to} to={item.to} className={({ isActive }) => isActive ? 'is-active' : ''}>{item.label}</NavLink>
+                ))}
+              </div>
+            </div>
+            <div
+              className={`nav-dropdown${openDropdown === 'careers' ? ' is-open' : ''}`}
+              onMouseEnter={() => setOpenDropdown('careers')}
+              onMouseLeave={() => setOpenDropdown(null)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null);
+              }}
             >
-              Contact
-            </NavLink>
+              <button
+                type="button"
+                className={`nav-dropdown__trigger${careersActive ? ' is-active' : ''}`}
+                aria-haspopup="true"
+                aria-expanded={openDropdown === 'careers'}
+                data-dropdown="careers"
+                onClick={() => {
+                  if (location.pathname !== '/careers') {
+                    setOpenDropdown('careers');
+                    navigate('/careers');
+                  } else {
+                    setOpenDropdown(openDropdown === 'careers' ? null : 'careers');
+                  }
+                }}
+              >
+                Careers <i className="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+              <div className="nav-dropdown__panel nav-dropdown__panel--careers">
+                {dropdownItems.careers.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className={careersActive && location.hash === item.hash ? 'is-active' : ''}
+                    onClick={() => setOpenDropdown(null)}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </nav>
 
           <div className="header-actions">

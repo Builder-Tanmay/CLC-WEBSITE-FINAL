@@ -14,7 +14,7 @@ export default function ServicesPage() {
             <span className="hero__note d-inline-block ps-3 border-start border-3 border-danger mb-2">
               Clinical Programs &amp; Therapies
             </span>
-            <h1 className="h2 mb-3">Evidence-based pediatric therapies tailored to your child</h1>
+            <h1 className="h2 mb-3">Pediatric therapies at CLC</h1>
             <p className="lead text-muted">
               Each programme is led by certified, experienced clinicians who adapt exercises to your child’s unique rhythm, goals, and sensory profile.
             </p>

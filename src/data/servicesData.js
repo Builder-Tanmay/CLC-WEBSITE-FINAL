@@ -67,5 +67,5 @@ export const CONCERNS = [
 
 export const TIMES = ['Anytime', 'Morning', 'Afternoon', 'Evening'];
 
-export const CENTRE_OPTIONS = ['Nerul', 'Thane', 'Chembur', 'Vashi', 'Ulwe', 'Nagpur', 'Nashik'];
+export const CENTRE_OPTIONS = ['Nerul', 'Thane', 'Chembur', 'Vashi', 'Nagpur', 'Nashik'];
 

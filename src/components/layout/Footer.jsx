@@ -36,6 +36,12 @@ export default function Footer() {
               <li>
                 <Link to="/reviews">Reviews</Link>
               </li>
+              <li>
+                <Link to="/centre-reviews">Centre Wise Reviews</Link>
+              </li>
+              <li>
+                <Link to="/careers">Careers</Link>
+              </li>
             </ul>
           </div>
 

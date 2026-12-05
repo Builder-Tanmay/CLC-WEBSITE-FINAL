@@ -168,9 +168,9 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
           <circle cx="42" cy="42" r="36"></circle>
           <path d="M26 43l11 11 21-23"></path>
         </svg>
-        <h3>Thank you, {firstName}.</h3>
+        <h3>Your message is ready, {firstName}.</h3>
         <p>
-          WhatsApp should have opened with your details. Press <strong>Send</strong> there and our coordinator will reply during clinic hours (Mon – Sat, 9:00 AM – 7:30 PM).
+          WhatsApp should have opened with your details. Press <strong>Send</strong> there to share the message with CLC.
         </p>
         <div className="btns">
           <a className="btn btn-clc" href={whatsAppUrl} target="_blank" rel="noopener noreferrer">
@@ -267,7 +267,6 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
               <option value="2 – 4 years">2 – 4 years</option>
               <option value="5 – 7 years">5 – 7 years</option>
               <option value="8 – 12 years">8 – 12 years</option>
-              <option value="13+ years">13+ years</option>
             </select>
             {errors.age && <p className="field__err" role="alert">{errors.age}</p>}
           </div>
@@ -342,7 +341,6 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
               id={`${idPrefix}-msg`}
               name="message"
               maxLength={300}
-              placeholder="What you have noticed, or what the school has said"
               value={formData.message}
               onChange={handleChange}
             />

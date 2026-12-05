@@ -107,19 +107,11 @@ export default function CentresPage() {
 
             <div className="col-lg-7">
               <div className="centres-hero__content" data-reveal>
-                <span className="centres-eyebrow">
-                  <i className="bi bi-geo-alt-fill"></i>
-                  Our Locations Across Maharashtra
-                </span>
-
-                <h1>
-                  Find the right <span>CLC Centre</span> near you
-                </h1>
+                <h1>Find a CLC centre near you</h1>
 
                 <p className="centres-hero__description">
-                  Every child deserves the right support in a welcoming
-                  environment. Explore our centres and find a convenient
-                  location for your child's developmental journey.
+                  View CLC locations, addresses, opening hours and directions
+                  across Maharashtra.
                 </p>
 
                 <div className="centres-highlights">
@@ -139,13 +131,6 @@ export default function CentresPage() {
                     </div>
                   </div>
 
-                  <div className="centres-highlight">
-                    <i className="bi bi-clock"></i>
-                    <div>
-                      <strong>Mon – Sat</strong>
-                      <span>Working days</span>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -154,14 +139,13 @@ export default function CentresPage() {
               <div className="centres-hero__visual" data-reveal="clip">
                 <img
                   src="/assets/centre/WhatsApp Image 2026-10-07 at 7.26.04 PM (1).jpeg"
-                  alt="Parents and the CLC team participating in a group session"
+                  alt="CLC team and families in a centre session"
                   className="centres-hero__image"
+                  width="600"
+                  height="390"
+                  fetchPriority="high"
+                  decoding="async"
                 />
-
-                <div className="centres-hero__image-note">
-                  <i className="bi bi-heart-fill"></i>
-                  Supporting every child's journey
-                </div>
               </div>
             </div>
 
@@ -175,13 +159,9 @@ export default function CentresPage() {
 
           <div className="centres-section-heading" data-reveal>
             <div>
-              <span className="centres-section-kicker">
-                EXPLORE OUR LOCATIONS
-              </span>
-              <h2>Our Centres</h2>
+              <h2>Our centres</h2>
               <p>
-                Find a convenient location and get directions to your
-                nearest Child Learning Centre.
+                Check the address, hours and map for a CLC location.
               </p>
             </div>
           </div>
@@ -245,17 +225,10 @@ export default function CentresPage() {
         <div className="container">
           <div className="centres-contact" data-reveal>
 
-            <div className="centres-contact__icon">
-              <i className="bi bi-chat-heart"></i>
-            </div>
-
             <div className="centres-contact__content">
-              <span>NEED HELP CHOOSING?</span>
-              <h2>Not sure which centre is right for you?</h2>
+              <h2>Need help choosing a centre?</h2>
               <p>
-                Our team can help you find a convenient location
-                and guide you through the appointment process.
-                Get in touch with us today.
+                Ask CLC about locations, appointments and the first visit.
               </p>
             </div>
 
