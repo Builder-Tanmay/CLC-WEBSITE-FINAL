@@ -30,6 +30,26 @@ export const centres = [
     mapQuery: 'Child Learning Centre Chembur Central Avenue Road Mumbai'
   },
   {
+    id: 'sion',
+    name: 'Sion Centre',
+    category: 'Mumbai / Thane',
+    area: 'Mumbai',
+    address: '[Placeholder: Sion East / West Address], Mumbai, Maharashtra',
+    phone: '+91 90044 60650',
+    timing: 'Mon – Sat, 9:00 AM – 7:30 PM',
+    mapQuery: 'Child Learning Centre Sion Mumbai Maharashtra'
+  },
+  {
+    id: 'kharghar',
+    name: 'Kharghar Centre',
+    category: 'Navi Mumbai',
+    area: 'Navi Mumbai',
+    address: '[Placeholder: Sector / Street Address], Kharghar, Navi Mumbai',
+    phone: '+91 90044 60650',
+    timing: 'Mon – Sat, 9:00 AM – 7:30 PM',
+    mapQuery: 'Child Learning Centre Kharghar Navi Mumbai'
+  },
+  {
     id: 'vashi',
     name: 'Vashi Centre',
     category: 'Navi Mumbai',
@@ -38,6 +58,16 @@ export const centres = [
     phone: '+91 90044 60650',
     timing: 'Mon – Sat, 9:00 AM – 7:30 PM',
     mapQuery: 'Child Learning Centre Sector 17 Vashi Navi Mumbai'
+  },
+  {
+    id: 'ulwe',
+    name: 'Ulwe Centre',
+    category: 'Navi Mumbai',
+    area: 'Navi Mumbai',
+    address: 'Office No. 2, 1st Floor, Tejas Mauli Building, Plot No. B-3, Sector 19B, Ulwe, Navi Mumbai, Maharashtra 410206',
+    phone: '+91 90044 60650',
+    timing: 'Mon – Sat, 9:00 AM – 7:30 PM',
+    mapQuery: 'Child Learning Centre, Tejas Mauli Building, Plot No. B-3, Sector 19B, Ulwe, Navi Mumbai 410206'
   },
   {
     id: 'nagpur',

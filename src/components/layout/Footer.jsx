@@ -25,16 +25,16 @@ export default function Footer() {
                 <Link to="/about">About Us</Link>
               </li>
               <li>
-                <Link to="/about#team">Our Team</Link>
+                <Link to="/about#founder">Dr. Sumit Shinde</Link>
               </li>
               <li>
-                <Link to="/how-it-works">How It Works</Link>
+                <Link to="/centres">Our Centres</Link>
               </li>
               <li>
-                <Link to="/centres">Centres</Link>
+                <Link to="/parents-corner">Parents&apos; Corner</Link>
               </li>
               <li>
-                <Link to="/reviews">Reviews</Link>
+                <Link to="/reviews">Reviews &amp; Testimonials</Link>
               </li>
               <li>
                 <Link to="/centre-reviews">Centre Wise Reviews</Link>
@@ -46,19 +46,19 @@ export default function Footer() {
           </div>
 
           <div className="col-6 col-lg-3">
-            <h2>Therapies</h2>
+            <h2>Services</h2>
             <ul className="footer-links">
               <li>
-                <Link to="/therapies">Occupational therapy</Link>
+                <Link to="/services#models">Models of Treatment</Link>
               </li>
               <li>
-                <Link to="/therapies">Speech and language</Link>
+                <Link to="/services#learning">Learning &amp; Academic</Link>
               </li>
               <li>
-                <Link to="/therapies">Sensory integration</Link>
+                <Link to="/services#behavioural">Behavioural &amp; Emotional</Link>
               </li>
               <li>
-                <Link to="/therapies">ADHD and attention</Link>
+                <Link to="/services#autism">Autism Programs</Link>
               </li>
             </ul>
           </div>

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-export default function Faq({ items }) {
+export default function Faq({ items, numbered = false }) {
   const [open, setOpen] = useState(0);
+
   return (
     <div className="faq">
       {items.map((it, i) => {
@@ -16,8 +17,17 @@ export default function Faq({ items }) {
               id={`faq-q-${i}`}
               onClick={() => setOpen(isOpen ? -1 : i)}
             >
-              <span>{it.q}</span>
-              <i className="bi bi-plus-lg" aria-hidden="true"></i>
+              <span className="faq__q-main">
+                {numbered && (
+                  <span className="faq__num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                )}
+                <span className="faq__q-text">{it.q}</span>
+              </span>
+              <span className="faq__icon" aria-hidden="true">
+                <i className="bi bi-plus-lg"></i>
+              </span>
             </button>
             <div className="faq__a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
               <div>

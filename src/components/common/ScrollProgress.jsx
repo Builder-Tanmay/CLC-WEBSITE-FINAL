@@ -1,23 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { motion, useScroll, useSpring } from 'motion/react';
 
 export default function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const y = window.pageYOffset;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? y / max : 0);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   return (
     <div className="scroll-progress" aria-hidden="true">
-      <span style={{ transform: `scaleX(${progress})` }}></span>
+      <motion.span style={{ scaleX }} />
     </div>
   );
 }
-

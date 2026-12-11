@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useModal } from '../../context/ModalContext';
 
 export default function VideoModal() {
-  const { isVideoOpen, closeVideo, currentVideoId } = useModal();
+  const { isVideoOpen, closeVideo, currentVideo } = useModal();
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const openerRef = useRef(null);
@@ -20,7 +21,7 @@ export default function VideoModal() {
 
       if (e.key === 'Tab' && dialogRef.current) {
         const controls = dialogRef.current.querySelectorAll(
-          'button:not([disabled]), a[href], iframe, [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]), a[href], iframe, video, [tabindex]:not([tabindex="-1"])'
         );
         if (!controls.length) return;
 
@@ -47,51 +48,108 @@ export default function VideoModal() {
     };
   }, [isVideoOpen, closeVideo]);
 
-  if (!isVideoOpen) return null;
+  const isMp4 = currentVideo?.type === 'mp4';
 
   return (
-    <>
-      <div
-        className="modal fade show d-block"
-        id="videoModal"
-        tabIndex="-1"
-        role="dialog"
-        aria-label="Video player"
-        aria-modal="true"
-        ref={dialogRef}
-        onClick={(e) => {
-          if (e.target.classList.contains('modal')) {
-            closeVideo();
-          }
-        }}
-      >
-        <div className="modal-dialog modal-dialog-centered modal-lg">
-          <div className="modal-content bg-dark overflow-hidden">
-            <div className="modal-header border-0 pb-0">
-              <button
-                type="button"
-                className="btn-close btn-close-white"
-                aria-label="Close video"
-                onClick={closeVideo}
-                ref={closeRef}
-              ></button>
-            </div>
-            <div className="modal-body p-0">
-              <div className="ratio ratio-16x9">
-                <iframe
-                  id="videoIframe"
-                  src={`https://www.youtube-nocookie.com/embed/${currentVideoId}?autoplay=1&rel=0`}
-                  title="CLC therapy video"
-                  allow="autoplay; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
+    <AnimatePresence>
+      {isVideoOpen && (
+        <>
+          <motion.div
+            key="video-backdrop"
+            className="modal-backdrop show"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.55 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={closeVideo}
+          />
+          <motion.div
+            key="video-dialog"
+            className="modal show d-block"
+            id="videoModal"
+            tabIndex="-1"
+            role="dialog"
+            aria-label={currentVideo?.title || 'Video player'}
+            aria-modal="true"
+            ref={dialogRef}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={(e) => {
+              if (e.target.classList.contains('modal')) {
+                closeVideo();
+              }
+            }}
+          >
+            <motion.div
+              className={`modal-dialog modal-dialog-centered ${
+                isMp4 ? 'video-modal-dialog--portrait' : 'modal-lg'
+              }`}
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className={`modal-content overflow-hidden ${isMp4 ? 'video-modal-content--portrait' : 'bg-dark'}`}>
+                <div className="modal-header border-0 pb-2 pt-2 px-3 align-items-center">
+                  {isMp4 && currentVideo?.title ? (
+                    <span className="video-modal-title">{currentVideo.title}</span>
+                  ) : (
+                    <span />
+                  )}
+                  <button
+                    type="button"
+                    className="btn-close btn-close-white ms-auto"
+                    aria-label="Close video"
+                    onClick={closeVideo}
+                    ref={closeRef}
+                  ></button>
+                </div>
+                <div className="modal-body p-0">
+                  {isMp4 ? (
+                    <div className="video-modal-portrait">
+                      <video
+                        key={currentVideo.src}
+                        src={currentVideo.src}
+                        poster={currentVideo.poster}
+                        controls
+                        autoPlay
+                        playsInline
+                        preload="metadata"
+                      />
+                    </div>
+                  ) : (
+                    <div className="ratio ratio-16x9">
+                      <iframe
+                        id="videoIframe"
+                        src={`https://www.youtube-nocookie.com/embed/${currentVideo?.id || 'D1gxGckdo4c'}?autoplay=1&rel=0`}
+                        title="CLC therapy video"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  )}
+                </div>
+                {isMp4 && currentVideo?.instagramUrl && (
+                  <div className="video-modal-footer">
+                    <a
+                      href={currentVideo.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="video-modal-ig-link"
+                    >
+                      <i className="bi bi-instagram" aria-hidden="true"></i>
+                      View original reel on Instagram
+                    </a>
+                  </div>
+                )}
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="modal-backdrop fade show" onClick={closeVideo}></div>
-    </>
+            </motion.div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
   );
 }
 

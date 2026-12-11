@@ -9,9 +9,9 @@ const routeMeta = {
     title: 'About CLC | Child Learning Centre',
     description: 'Learn about Child Learning Centre and its approach to pediatric therapy.'
   },
-  '/therapies': {
-    title: 'Pediatric Therapies | Child Learning Centre',
-    description: 'Explore occupational, speech and language, sensory and learning support services at CLC.'
+  '/services': {
+    title: 'Services & Specialised Programs | Child Learning Centre',
+    description: 'Explore CLC’s specialised models of treatment, learning & academic development, behavioural & emotional development, and autism programs.'
   },
   '/how-it-works': {
     title: 'How CLC Works | Child Learning Centre',
@@ -65,8 +65,8 @@ export default function useDocumentMeta(pathname) {
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    const canonicalPath = pathname === '/services'
-      ? '/therapies'
+    const canonicalPath = pathname === '/therapies'
+      ? '/services'
       : pathname;
     canonical.setAttribute('href', `https://childlearningcentre.in${canonicalPath}`);
   }, [pathname]);

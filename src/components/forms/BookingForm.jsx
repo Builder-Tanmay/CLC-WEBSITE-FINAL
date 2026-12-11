@@ -1,7 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { motion } from 'motion/react';
 import { CONCERNS, TIMES, CENTRE_OPTIONS } from '../../data/servicesData';
 
 const WHATSAPP_NUMBER = '919004460650';
+
+const CONCERN_ICONS = {
+  'Occupational therapy': 'bi-hand-index-thumb',
+  'Speech & language': 'bi-chat-heart',
+  'Sensory integration': 'bi-stars',
+  'ADHD & attention': 'bi-lightning-charge',
+  'Not sure yet': 'bi-compass',
+};
 
 function cleanPhone(value) {
   let d = value.replace(/\D/g, '');
@@ -10,7 +19,13 @@ function cleanPhone(value) {
   return d.slice(0, 10);
 }
 
-export default function BookingForm({ idPrefix = 'form', withHeading = false, initialConcern = '', onSubmitted }) {
+export default function BookingForm({
+  idPrefix = 'form',
+  withHeading = false,
+  showBanner = true,
+  initialConcern = '',
+  onSubmitted
+}) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -30,12 +45,26 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
 
   useEffect(() => {
     if (initialConcern) {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
-        concerns: prev.concerns.includes(initialConcern) ? prev.concerns : [...prev.concerns, initialConcern]
+        concerns: prev.concerns.includes(initialConcern)
+          ? prev.concerns
+          : [...prev.concerns, initialConcern]
       }));
     }
   }, [initialConcern]);
+
+  const completedSteps = useMemo(() => {
+    let count = 0;
+    if (formData.name.trim().length >= 2) count += 1;
+    if (/^[6-9]\d{9}$/.test(formData.phone)) count += 1;
+    if (formData.age) count += 1;
+    if (formData.centre) count += 1;
+    if (formData.concerns.length > 0) count += 1;
+    return count;
+  }, [formData]);
+
+  const progressPct = Math.round((completedSteps / 5) * 100);
 
   const validate = (data = formData) => {
     const newErrors = {};
@@ -58,39 +87,39 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
   };
 
   const handleBlur = (field) => {
-    setTouched(prev => ({ ...prev, [field]: true }));
+    setTouched((prev) => ({ ...prev, [field]: true }));
     const errs = validate();
-    setErrors(prev => ({ ...prev, [field]: errs[field] || '' }));
+    setErrors((prev) => ({ ...prev, [field]: errs[field] || '' }));
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === 'phone') {
       const sanitized = cleanPhone(value);
-      setFormData(prev => ({ ...prev, phone: sanitized }));
+      setFormData((prev) => ({ ...prev, phone: sanitized }));
     } else if (name === 'message') {
-      setFormData(prev => ({ ...prev, message: value.slice(0, 300) }));
+      setFormData((prev) => ({ ...prev, message: value.slice(0, 300) }));
     } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
+      setFormData((prev) => ({ ...prev, [name]: value }));
     }
 
     if (touched[name]) {
       const updated = { ...formData, [name]: name === 'phone' ? cleanPhone(value) : value };
       const errs = validate(updated);
-      setErrors(prev => ({ ...prev, [name]: errs[name] || '' }));
+      setErrors((prev) => ({ ...prev, [name]: errs[name] || '' }));
     }
   };
 
   const handleConcernToggle = (val) => {
-    setTouched(prev => ({ ...prev, concern: true }));
-    setFormData(prev => {
+    setTouched((prev) => ({ ...prev, concern: true }));
+    setFormData((prev) => {
       const current = prev.concerns;
       const updated = current.includes(val)
-        ? current.filter(c => c !== val)
+        ? current.filter((c) => c !== val)
         : [...current, val];
-      
+
       const errs = validate({ ...prev, concerns: updated });
-      setErrors(e => ({ ...e, concern: errs.concern || '' }));
+      setErrors((e) => ({ ...e, concern: errs.concern || '' }));
       return { ...prev, concerns: updated };
     });
   };
@@ -163,7 +192,13 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
   if (isSubmitted) {
     const firstName = formData.name.trim().split(/\s+/)[0] || 'there';
     return (
-      <div className="enquiry-done" tabIndex="-1">
+      <motion.div
+        className="enquiry-done"
+        tabIndex="-1"
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      >
         <svg viewBox="0 0 84 84" aria-hidden="true">
           <circle cx="42" cy="42" r="36"></circle>
           <path d="M26 43l11 11 21-23"></path>
@@ -183,20 +218,68 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
         <button type="button" className="link-btn again" onClick={handleReset}>
           Send another enquiry
         </button>
-      </div>
+      </motion.div>
     );
   }
 
   return (
     <div className="enquiry-wrap" id={`${idPrefix}-wrap`}>
-      {withHeading && <h3>Tell us about your child</h3>}
-      <p className="form-lead">Takes about a minute. Fields are required unless marked optional.</p>
+      {showBanner && (
+        <div className="booking-banner">
+          <div className="booking-banner__brand">
+            <div className="booking-banner__logo-wrap">
+              <img
+                src="/assets/logo/clc-logo.png"
+                alt="Child Learning Centre logo"
+                className="booking-banner__logo"
+              />
+            </div>
+            <div>
+              {withHeading ? (
+                <h3 className="booking-banner__title">Tell us about your child</h3>
+              ) : (
+                <strong className="booking-banner__title">Child Learning Centre</strong>
+              )}
+              <p className="booking-banner__sub">
+                40-minute play-based evaluation · 9 clinics across Maharashtra
+              </p>
+            </div>
+          </div>
+
+          <div className="booking-banner__gallery" aria-hidden="true">
+            <img src="/assets/centre/centre-1.jpg" alt="" className="booking-banner__thumb" />
+            <img src="/assets/services/sensory.jpg" alt="" className="booking-banner__thumb" />
+            <img src="/assets/services/speech.jpg" alt="" className="booking-banner__thumb" />
+          </div>
+        </div>
+      )}
+
+      {/* Dynamic form completion bar */}
+      <div className="booking-progress">
+        <div className="booking-progress__meta">
+          <span>Takes about a minute</span>
+          <strong>
+            {completedSteps}/5 completed
+          </strong>
+        </div>
+        <div className="booking-progress__track" aria-hidden="true">
+          <motion.div
+            className="booking-progress__fill"
+            initial={{ width: 0 }}
+            animate={{ width: `${progressPct}%` }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </div>
+      </div>
 
       <form className="enquiry" onSubmit={handleSubmit} noValidate>
         <div className="enquiry__grid">
           {/* Parent Name */}
           <div className={`field ${errors.name ? 'has-error' : touched.name ? 'is-valid' : ''}`}>
-            <label htmlFor={`${idPrefix}-name`}>Your name</label>
+            <label htmlFor={`${idPrefix}-name`}>
+              <i className="bi bi-person field__ico" aria-hidden="true"></i>
+              Your name
+            </label>
             <input
               type="text"
               id={`${idPrefix}-name`}
@@ -214,7 +297,10 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
 
           {/* Mobile Number */}
           <div className={`field ${errors.phone ? 'has-error' : touched.phone ? 'is-valid' : ''}`}>
-            <label htmlFor={`${idPrefix}-phone`}>Mobile number</label>
+            <label htmlFor={`${idPrefix}-phone`}>
+              <i className="bi bi-phone field__ico" aria-hidden="true"></i>
+              Mobile number
+            </label>
             <div className="phone-wrap">
               <span className="prefix" aria-hidden="true">+91</span>
               <input
@@ -237,7 +323,8 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
           {/* Child Name (Optional) */}
           <div className="field">
             <label htmlFor={`${idPrefix}-child`}>
-              Child's first name <span className="opt">(optional)</span>
+              <i className="bi bi-emoji-smile field__ico" aria-hidden="true"></i>
+              Child&apos;s first name <span className="opt">(optional)</span>
             </label>
             <input
               type="text"
@@ -252,7 +339,10 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
 
           {/* Child Age */}
           <div className={`field ${errors.age ? 'has-error' : touched.age ? 'is-valid' : ''}`}>
-            <label htmlFor={`${idPrefix}-age`}>Child's age</label>
+            <label htmlFor={`${idPrefix}-age`}>
+              <i className="bi bi-calendar2-heart field__ico" aria-hidden="true"></i>
+              Child&apos;s age
+            </label>
             <select
               id={`${idPrefix}-age`}
               name="age"
@@ -273,7 +363,10 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
 
           {/* Preferred Centre */}
           <div className={`field ${errors.centre ? 'has-error' : touched.centre ? 'is-valid' : ''}`}>
-            <label htmlFor={`${idPrefix}-centre`}>Preferred centre</label>
+            <label htmlFor={`${idPrefix}-centre`}>
+              <i className="bi bi-geo-alt field__ico" aria-hidden="true"></i>
+              Preferred centre
+            </label>
             <select
               id={`${idPrefix}-centre`}
               name="centre"
@@ -284,7 +377,7 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
               required
             >
               <option value="">Select centre</option>
-              {CENTRE_OPTIONS.map(c => (
+              {CENTRE_OPTIONS.map((c) => (
                 <option key={c} value={c}>
                   {c}{c === 'Nerul' ? ' (head office)' : ''}
                 </option>
@@ -295,14 +388,17 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
 
           {/* Best Time to Call */}
           <div className="field">
-            <label htmlFor={`${idPrefix}-time`}>Best time to call</label>
+            <label htmlFor={`${idPrefix}-time`}>
+              <i className="bi bi-clock field__ico" aria-hidden="true"></i>
+              Best time to call
+            </label>
             <select
               id={`${idPrefix}-time`}
               name="time"
               value={formData.time}
               onChange={handleChange}
             >
-              {TIMES.map(t => (
+              {TIMES.map((t) => (
                 <option key={t} value={t}>{t}</option>
               ))}
             </select>
@@ -312,10 +408,15 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
           <fieldset className={`field field--full ${errors.concern ? 'has-error' : ''}`}>
             <legend>What would you like help with?</legend>
             <div className="chips">
-              {CONCERNS.map(c => {
+              {CONCERNS.map((c) => {
                 const checked = formData.concerns.includes(c.value);
+                const ico = CONCERN_ICONS[c.value] || 'bi-check2-circle';
                 return (
-                  <label key={c.value} className="chip">
+                  <motion.label
+                    key={c.value}
+                    className="chip"
+                    whileTap={{ scale: 0.96 }}
+                  >
                     <input
                       type="checkbox"
                       name="concern"
@@ -323,8 +424,11 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
                       checked={checked}
                       onChange={() => handleConcernToggle(c.value)}
                     />
-                    <span>{c.label}</span>
-                  </label>
+                    <span>
+                      <i className={`bi ${ico} me-1`} aria-hidden="true"></i>
+                      {c.label}
+                    </span>
+                  </motion.label>
                 );
               })}
             </div>
@@ -334,6 +438,7 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
           {/* Message Textarea */}
           <div className="field field--full">
             <label htmlFor={`${idPrefix}-msg`}>
+              <i className="bi bi-chat-left-text field__ico" aria-hidden="true"></i>
               Anything else we should know? <span className="opt">(optional)</span>
               <span className="field__count">{formData.message.length}/300</span>
             </label>
@@ -341,6 +446,7 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
               id={`${idPrefix}-msg`}
               name="message"
               maxLength={300}
+              placeholder="Any notes about your child's routine, school, or comfort..."
               value={formData.message}
               onChange={handleChange}
             />
@@ -348,12 +454,17 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
         </div>
 
         <div className="enquiry__submit">
-          <button type="submit" className={`btn btn-clc ${isLoading ? 'is-loading' : ''}`}>
+          <motion.button
+            type="submit"
+            className={`btn btn-clc ${isLoading ? 'is-loading' : ''}`}
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.985 }}
+          >
             <span className="btn__label">
-              <i className="bi bi-whatsapp"></i> Send enquiry on WhatsApp
+              <i className="bi bi-whatsapp"></i> Submit &amp; Send on WhatsApp
             </span>
             <span className="btn__spin" aria-hidden="true"></span>
-          </button>
+          </motion.button>
           <p className="enquiry__note">
             This opens WhatsApp with your details filled in. Nothing is sent until you press Send there.
           </p>
@@ -362,4 +473,3 @@ export default function BookingForm({ idPrefix = 'form', withHeading = false, in
     </div>
   );
 }
-

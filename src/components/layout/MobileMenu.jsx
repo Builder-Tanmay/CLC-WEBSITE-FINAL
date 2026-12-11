@@ -36,11 +36,10 @@ export default function MobileMenu({ isOpen, onClose }) {
 
   const primaryLinks = [
     { label: 'Home', to: '/', end: true },
-    { label: 'About & Team', to: '/about' },
-    { label: 'Therapies', to: '/therapies' },
-    { label: 'How It Works', to: '/how-it-works' },
-    { label: 'Centres', to: '/centres' },
-    { label: "Parent's Corner", to: '/parents-corner' }
+    { label: 'About Us', to: '/about' },
+    { label: 'Services', to: '/services' },
+    { label: 'Our Centres', to: '/centres' },
+    { label: "Parents' Corner", to: '/parents-corner' }
   ];
 
   const careerLinks = [

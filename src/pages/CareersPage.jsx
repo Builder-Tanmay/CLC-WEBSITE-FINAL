@@ -117,13 +117,80 @@ export default function CareersPage() {
           </h1>
           <p className="hero__lead">Explore opportunities to learn, apply, observe or contribute to multidisciplinary child development care.</p>
           <div className="hero__actions">
-            <a href="#apply-job" className="btn btn-clc btn-lg-clc">Explore opportunities</a>
-            <a href="#careers-form" className="btn btn-clc-outline btn-hero-outline btn-lg-clc">Start an application</a>
+            <a href="#careers-form" className="btn btn-clc btn-lg-clc">Apply now</a>
+            <a href="#apply-job" className="btn btn-clc-outline btn-hero-outline btn-lg-clc">Explore opportunities</a>
           </div>
         </div>
       </section>
 
-      <section className="section section--white">
+      <section id="careers-form" className="section section--white">
+        <div className="container">
+          <Reveal className="section-head">
+            <SplitText text="Apply or send a careers enquiry" as="h2" />
+            <p>This opens WhatsApp with your details filled in. Nothing is sent until you press Send.</p>
+          </Reveal>
+          <Reveal variant="zoom" className="form-card careers-form-card">
+            {submitted ? (
+              <div className="enquiry-done" role="status">
+                <h3>Your careers enquiry is ready.</h3>
+                <p>WhatsApp should have opened with your details. Press Send there to share the enquiry with CLC.</p>
+                <div className="btns">
+                  <a className="btn btn-clc" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><i className="bi bi-whatsapp"></i>Open WhatsApp again</a>
+                  {CAREERS_EMAIL && <a className="btn btn-clc-outline" href={`mailto:${CAREERS_EMAIL}`}><i className="bi bi-envelope"></i>Email</a>}
+                  <button type="button" className="link-btn" onClick={() => setSubmitted(false)}>Send another enquiry</button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate>
+                <div className="enquiry__grid">
+                  <div className={`field ${errors.name ? 'has-error' : ''}`}>
+                    <label htmlFor="careers-name">Name</label>
+                    <input id="careers-name" name="name" type="text" autoComplete="name" value={form.name} onChange={update} aria-invalid={!!errors.name} required />
+                    {errors.name && <p className="field__err" role="alert">{errors.name}</p>}
+                  </div>
+                  <div className={`field ${errors.phone ? 'has-error' : ''}`}>
+                    <label htmlFor="careers-phone">Mobile number</label>
+                    <div className="phone-wrap">
+                      <span className="prefix" aria-hidden="true">+91</span>
+                      <input id="careers-phone" name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" value={form.phone} onChange={update} aria-invalid={!!errors.phone} required />
+                    </div>
+                    {errors.phone && <p className="field__err" role="alert">{errors.phone}</p>}
+                  </div>
+                  <fieldset className={`field field--full ${errors.track ? 'has-error' : ''}`}>
+                    <legend>Track</legend>
+                    <div className="chips">
+                      {careersPaths.map((path) => (
+                        <label className="chip" key={path.id}>
+                          <input id={path.id === careersPaths[0].id ? 'careers-track' : undefined} type="radio" name="track" value={path.title} checked={form.track === path.title} onChange={update} />
+                          <span>{path.title}</span>
+                        </label>
+                      ))}
+                    </div>
+                    {errors.track && <p id="careers-track-error" className="field__err" role="alert">{errors.track}</p>}
+                  </fieldset>
+                  <div className={`field ${errors.centre ? 'has-error' : ''}`}>
+                    <label htmlFor="careers-centre">Preferred centre</label>
+                    <select id="careers-centre" name="centre" value={form.centre} onChange={update} aria-invalid={!!errors.centre} required>
+                      <option value="">Select centre</option>
+                      {centres.map((centre) => <option key={centre.id} value={centre.name}>{centre.name}</option>)}
+                    </select>
+                    {errors.centre && <p className="field__err" role="alert">{errors.centre}</p>}
+                  </div>
+                  <div className="field">
+                    <label htmlFor="careers-message">Short message <span className="opt">(optional)</span><span className="field__count">{form.message.length}/300</span></label>
+                    <textarea id="careers-message" name="message" maxLength={300} value={form.message} onChange={update} />
+                  </div>
+                </div>
+                <div className="enquiry__submit">
+                  <button type="submit" className="btn btn-clc"><i className="bi bi-whatsapp"></i>Send enquiry on WhatsApp</button>
+                </div>
+              </form>
+            )}
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container">
           <Reveal className="section-head">
             <SplitText text="Choose your path" as="h2" />
@@ -144,7 +211,7 @@ export default function CareersPage() {
       </section>
 
       {joinSections.map((section, index) => (
-        <section id={section.id} key={section.id} className={`section${index % 2 ? ' section--white' : ''}`}>
+        <section id={section.id} key={section.id} className={`section${index % 2 === 0 ? ' section--white' : ''}`}>
           <div className="container">
             <Reveal className="section-head">
               <SplitText text={section.title} as="h2" />
@@ -212,73 +279,6 @@ export default function CareersPage() {
           </div>
         </section>
       ))}
-
-      <section id="careers-form" className="section section--white">
-        <div className="container">
-          <Reveal className="section-head">
-            <SplitText text="Send a careers enquiry" as="h2" />
-            <p>This opens WhatsApp with your details filled in. Nothing is sent until you press Send.</p>
-          </Reveal>
-          <Reveal variant="zoom" className="form-card careers-form-card">
-            {submitted ? (
-              <div className="enquiry-done" role="status">
-                <h3>Your careers enquiry is ready.</h3>
-                <p>WhatsApp should have opened with your details. Press Send there to share the enquiry with CLC.</p>
-                <div className="btns">
-                  <a className="btn btn-clc" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><i className="bi bi-whatsapp"></i>Open WhatsApp again</a>
-                  {CAREERS_EMAIL && <a className="btn btn-clc-outline" href={`mailto:${CAREERS_EMAIL}`}><i className="bi bi-envelope"></i>Email</a>}
-                  <button type="button" className="link-btn" onClick={() => setSubmitted(false)}>Send another enquiry</button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate>
-                <div className="enquiry__grid">
-                  <div className={`field ${errors.name ? 'has-error' : ''}`}>
-                    <label htmlFor="careers-name">Name</label>
-                    <input id="careers-name" name="name" type="text" autoComplete="name" value={form.name} onChange={update} aria-invalid={!!errors.name} required />
-                    {errors.name && <p className="field__err" role="alert">{errors.name}</p>}
-                  </div>
-                  <div className={`field ${errors.phone ? 'has-error' : ''}`}>
-                    <label htmlFor="careers-phone">Mobile number</label>
-                    <div className="phone-wrap">
-                      <span className="prefix" aria-hidden="true">+91</span>
-                      <input id="careers-phone" name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" value={form.phone} onChange={update} aria-invalid={!!errors.phone} required />
-                    </div>
-                    {errors.phone && <p className="field__err" role="alert">{errors.phone}</p>}
-                  </div>
-                  <fieldset className={`field field--full ${errors.track ? 'has-error' : ''}`}>
-                    <legend>Track</legend>
-                    <div className="chips">
-                      {careersPaths.map((path) => (
-                        <label className="chip" key={path.id}>
-                          <input id={path.id === careersPaths[0].id ? 'careers-track' : undefined} type="radio" name="track" value={path.title} checked={form.track === path.title} onChange={update} />
-                          <span>{path.title}</span>
-                        </label>
-                      ))}
-                    </div>
-                    {errors.track && <p id="careers-track-error" className="field__err" role="alert">{errors.track}</p>}
-                  </fieldset>
-                  <div className={`field ${errors.centre ? 'has-error' : ''}`}>
-                    <label htmlFor="careers-centre">Preferred centre</label>
-                    <select id="careers-centre" name="centre" value={form.centre} onChange={update} aria-invalid={!!errors.centre} required>
-                      <option value="">Select centre</option>
-                      {centres.map((centre) => <option key={centre.id} value={centre.name}>{centre.name}</option>)}
-                    </select>
-                    {errors.centre && <p className="field__err" role="alert">{errors.centre}</p>}
-                  </div>
-                  <div className="field">
-                    <label htmlFor="careers-message">Short message <span className="opt">(optional)</span><span className="field__count">{form.message.length}/300</span></label>
-                    <textarea id="careers-message" name="message" maxLength={300} value={form.message} onChange={update} />
-                  </div>
-                </div>
-                <div className="enquiry__submit">
-                  <button type="submit" className="btn btn-clc"><i className="bi bi-whatsapp"></i>Send enquiry on WhatsApp</button>
-                </div>
-              </form>
-            )}
-          </Reveal>
-        </div>
-      </section>
 
       <section className="section">
         <div className="container">

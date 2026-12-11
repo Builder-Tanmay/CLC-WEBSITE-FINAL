@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
 import { ModalProvider } from './context/ModalContext';
 
 import TopBar from './components/layout/TopBar';
@@ -9,6 +10,7 @@ import MobileActionBar from './components/layout/MobileActionBar';
 
 import BookingModal from './components/common/BookingModal';
 import VideoModal from './components/common/VideoModal';
+import ScrollProgress from './components/common/ScrollProgress';
 import ScrollToTop from './components/common/ScrollToTop';
 import ToTopButton from './components/common/ToTopButton';
 import useDocumentMeta from './hooks/useDocumentMeta';
@@ -34,10 +36,12 @@ function AppShell() {
   }, []);
 
   return (
-    <ModalProvider>
-        <a className="skip-link" href="#main">
-          Skip to main content
-        </a>
+    <MotionConfig reducedMotion="user">
+      <ModalProvider>
+          <ScrollProgress />
+          <a className="skip-link" href="#main">
+            Skip to main content
+          </a>
         <ScrollToTop />
         <TopBar />
         <Header />
@@ -47,8 +51,8 @@ function AppShell() {
             <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/therapies" element={<ServicesPage />} />
-            <Route path="/services" element={<Navigate to="/therapies" replace />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/therapies" element={<Navigate to="/services" replace />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />
             <Route path="/centres" element={<CentresPage />} />
             <Route path="/parents-corner" element={<ParentsCornerPage />} />
@@ -66,7 +70,8 @@ function AppShell() {
         <BookingModal />
         <VideoModal />
         <ToTopButton />
-    </ModalProvider>
+      </ModalProvider>
+    </MotionConfig>
   );
 }
 

@@ -1,31 +1,76 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import BookingForm from '../components/forms/BookingForm';
+import CentresFinder from '../components/ui/CentresFinder';
+import { centres } from '../data/centresData';
+import Reveal, { SplitText } from '../components/common/Motion';
 
 export default function ContactPage() {
+  const [centreFilter, setCentreFilter] = useState('all');
+
+  const filteredCentres =
+    centreFilter === 'all'
+      ? centres
+      : centres.filter((c) => c.category === centreFilter);
+
   return (
     <main id="main">
-      {/* Header Banner */}
-      <section className="section section--white pb-0">
-        <div className="container">
-          <div className="section-head mb-4">
-            <span className="hero__note d-inline-block ps-3 border-start border-3 border-danger mb-2">
-              Get In Touch
-            </span>
-            <h1 className="h2 mb-3">Book an evaluation or consultation</h1>
-            <p className="lead text-muted">
-              Have questions about your child’s development? Speak with our team or fill out the short form to arrange a clinic visit.
-            </p>
+      {/* Page hero */}
+      <section className="hero hero--page">
+        <div className="hero__bg" style={{ top: 0 }} aria-hidden="true">
+          <div
+            className="hero__bg-img"
+            style={{
+              backgroundImage: "url('/assets/centre/centre-5.jpg')",
+              backgroundPosition: 'center 30%',
+              backgroundSize: 'cover',
+            }}
+          ></div>
+        </div>
+        <div className="hero__shapes" aria-hidden="true">
+          <span className="shape shape--1"></span>
+          <span className="shape shape--2"></span>
+        </div>
+        <div className="container position-relative">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <i className="bi bi-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Contact</span>
+          </nav>
+          <p className="hero__note">Get In Touch</p>
+          <h1>
+            {'Book an evaluation or consultation'.split(' ').map((w, i) => (
+              <React.Fragment key={i}>
+                <span className="w" style={{ '--i': i }}>{w}</span>{' '}
+              </React.Fragment>
+            ))}
+          </h1>
+          <p className="hero__lead">
+            Have questions about your child’s development? Speak with our team or fill out the short form to arrange a clinic visit.
+          </p>
+          <div className="hero__actions">
+            <a href="#contact-form" className="btn btn-clc btn-lg-clc">
+              Fill consultation form<i className="bi bi-arrow-down ms-2"></i>
+            </a>
+            <a
+              href="https://wa.me/919004460650?text=Hello%20CLC%20Team,%20I%20would%20like%20to%20inquire%20about%20a%20consultation."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-clc-outline btn-hero-outline btn-lg-clc"
+            >
+              <i className="bi bi-whatsapp me-2"></i>Chat on WhatsApp
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Contact and Form Section */}
-      <section className="section pt-4">
+      {/* Contact Details + Dynamic Booking Form */}
+      <section id="contact-form" className="section section--white">
         <div className="container">
-          <div className="row g-4 g-lg-5">
-            <div className="col-lg-5">
+          <div className="row g-4 g-lg-5 align-items-start">
+            <Reveal variant="left" className="col-lg-5">
               <div className="section-head mb-0">
-                <h2>We're here to help</h2>
+                <SplitText text="We're here to help" as="h2" />
                 <p>
                   Tell us a little about your child. We will message you on WhatsApp to confirm a time that suits your family.
                 </p>
@@ -77,17 +122,35 @@ export default function ContactPage() {
                   </div>
                 </li>
               </ul>
-            </div>
+            </Reveal>
 
-            <div className="col-lg-7">
+            <Reveal variant="right" className="col-lg-7">
               <div className="form-card">
                 <BookingForm idPrefix="contact-page" withHeading={true} />
               </div>
-            </div>
+            </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Interactive Centre Locations & Google Maps */}
+      <section className="section">
+        <div className="container">
+          <Reveal className="section-head">
+            <SplitText text="Centre locations & Google Maps" as="h2" />
+            <p>
+              Select any of our {centres.length} clinics across Maharashtra to view its address, map and directions.
+            </p>
+          </Reveal>
+
+          <CentresFinder
+            centres={centres}
+            filteredCentres={filteredCentres}
+            centreFilter={centreFilter}
+            onFilterChange={setCentreFilter}
+          />
         </div>
       </section>
     </main>
   );
 }
-

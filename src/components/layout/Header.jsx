@@ -88,31 +88,25 @@ export default function Header() {
               to="/about"
               className={({ isActive }) => (isActive ? 'is-active' : '')}
             >
-              About
+              About Us
             </NavLink>
             <NavLink
-              to="/therapies"
+              to="/services"
               className={({ isActive }) => (isActive ? 'is-active' : '')}
             >
-              Therapies
-            </NavLink>
-            <NavLink
-              to="/how-it-works"
-              className={({ isActive }) => (isActive ? 'is-active' : '')}
-            >
-              How It Works
+              Services
             </NavLink>
             <NavLink
               to="/centres"
               className={({ isActive }) => (isActive ? 'is-active' : '')}
             >
-              Centres
+              Our Centres
             </NavLink>
             <NavLink
               to="/parents-corner"
               className={({ isActive }) => (isActive ? 'is-active' : '')}
             >
-              Parent's Corner
+              Parents&apos; Corner
             </NavLink>
             <div
               className={`nav-dropdown${openDropdown === 'reviews' ? ' is-open' : ''}`}
@@ -138,44 +132,12 @@ export default function Header() {
                 ))}
               </div>
             </div>
-            <div
-              className={`nav-dropdown${openDropdown === 'careers' ? ' is-open' : ''}`}
-              onMouseEnter={() => setOpenDropdown('careers')}
-              onMouseLeave={() => setOpenDropdown(null)}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null);
-              }}
+            <NavLink
+              to="/contact"
+              className={({ isActive }) => (isActive ? 'is-active' : '')}
             >
-              <button
-                type="button"
-                className={`nav-dropdown__trigger${careersActive ? ' is-active' : ''}`}
-                aria-haspopup="true"
-                aria-expanded={openDropdown === 'careers'}
-                data-dropdown="careers"
-                onClick={() => {
-                  if (location.pathname !== '/careers') {
-                    setOpenDropdown('careers');
-                    navigate('/careers');
-                  } else {
-                    setOpenDropdown(openDropdown === 'careers' ? null : 'careers');
-                  }
-                }}
-              >
-                Careers <i className="bi bi-chevron-down" aria-hidden="true"></i>
-              </button>
-              <div className="nav-dropdown__panel nav-dropdown__panel--careers">
-                {dropdownItems.careers.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    className={careersActive && location.hash === item.hash ? 'is-active' : ''}
-                    onClick={() => setOpenDropdown(null)}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
+              Contact Us
+            </NavLink>
           </nav>
 
           <div className="header-actions">

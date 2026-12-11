@@ -4,13 +4,14 @@ import { useModal } from '../context/ModalContext';
 import { services } from '../data/servicesData';
 import { centres } from '../data/centresData';
 import { teamMembers } from '../data/teamData';
-import { reviews, statsData } from '../data/reviewsData';
+import { reviews, statsData, parentVideoReviews } from '../data/reviewsData';
 import { processSteps } from '../data/journeyData';
 import StatsCounter from '../components/ui/StatsCounter';
 import ServiceCard from '../components/ui/ServiceCard';
-import CentreCard from '../components/ui/CentreCard';
+import CentresFinder from '../components/ui/CentresFinder';
 import TeamCard from '../components/ui/TeamCard';
 import ReviewCard from '../components/ui/ReviewCard';
+import ParentVideosMarquee from '../components/ui/ParentVideosMarquee';
 import Timeline from '../components/ui/Timeline';
 import Faq from '../components/ui/Faq';
 import BookingForm from '../components/forms/BookingForm';
@@ -57,12 +58,11 @@ export default function HomePage() {
   const filteredCentres =
     centreFilter === 'all' ? centres : centres.filter((c) => c.category === centreFilter);
 
-  const centreList = centres.map((c) => c.area).join(', ');
   const faqs = [
     { q: 'What happens at the first visit?', a: 'Your child is evaluated through play and everyday tasks while we listen to what you have noticed at home or school. Afterwards we explain what we found in plain language and suggest a plan.' },
     { q: 'How long is each session?', a: 'Each session is 40 minutes and ends with a short debrief, so you know what we worked on and what to practise at home.' },
     { q: 'How do I book an evaluation?', a: 'Fill in the form on this page or message us on WhatsApp. We will get back to you to confirm a centre and a time that suit your family.' },
-    { q: 'Which centres can we visit?', a: `We have centres in ${centreList}. Each one has its own address and map on the centres page.` },
+    { q: 'Which centres can we visit?', a: 'We have centres across Mumbai, Navi Mumbai, Thane, Nagpur and Nashik. You can explore every address and map right above in the Find a centre section.' },
     { q: 'Will we get activities to do at home?', a: 'Yes. Every session ends with simple activities you can follow at home, and we review progress with you regularly and adjust the plan.' },
     { q: 'What are your clinic hours?', a: 'Monday to Saturday, 9:00 AM to 7:30 PM.' }
   ];
@@ -336,29 +336,12 @@ export default function HomePage() {
           <SectionHead title="Find a centre near you">
             Sensory-equipped clinics in Mumbai, Navi Mumbai, Thane, Nagpur and Nashik.
           </SectionHead>
-          <div className="filter-bar" role="group" aria-label="Filter centres by area">
-            {[
-              ['all', 'All centres'],
-              ['Navi Mumbai', 'Navi Mumbai'],
-              ['Mumbai / Thane', 'Mumbai & Thane'],
-              ['Other', 'Nagpur & Nashik']
-            ].map(([val, label]) => (
-              <button
-                key={val}
-                type="button"
-                className="filter-btn"
-                aria-pressed={centreFilter === val}
-                onClick={() => setCentreFilter(val)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <div className="row g-4" aria-live="polite">
-            {filteredCentres.map((centre, i) => (
-              <CentreCard key={centre.id} centre={centre} delay={i * 70} />
-            ))}
-          </div>
+          <CentresFinder
+            centres={centres}
+            filteredCentres={filteredCentres}
+            centreFilter={centreFilter}
+            onFilterChange={setCentreFilter}
+          />
         </div>
       </section>
 
@@ -366,9 +349,12 @@ export default function HomePage() {
       <section id="reviews" className="section section--white">
         <div className="container">
           <SectionHead title="What parents say">
-            Words from families whose children have made progress with CLC.
+            Words and stories from families whose children have made progress with CLC.
           </SectionHead>
-          {reviews.length > 0 && (
+        </div>
+        <ParentVideosMarquee items={parentVideoReviews} />
+        {reviews.length > 0 && (
+          <div className="container mt-5">
             <div className="row g-4">
               {reviews.map((rev, i) => (
                 <Reveal key={rev.id} className="col-md-6 col-lg-4" delay={i * 110}>
@@ -376,19 +362,53 @@ export default function HomePage() {
                 </Reveal>
               ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </section>
 
       {/* FAQ */}
       <section id="faq" className="section">
         <div className="container">
-          <SectionHead title="Questions parents ask">
-            Short answers to the things families usually want to know first.
-          </SectionHead>
-          <Reveal>
-            <Faq items={faqs} />
-          </Reveal>
+          <div className="row g-4 g-lg-5 align-items-start">
+            <Reveal variant="left" className="col-lg-5 faq-aside-col">
+              <div className="faq-aside">
+                <span className="faq-aside__eyebrow">Parents&apos; Guide</span>
+                <h2>Questions parents ask</h2>
+                <p className="faq-aside__lead">
+                  Short, honest answers to the things families usually want to know before their first visit.
+                </p>
+
+                <div className="faq-support-card">
+                  <strong>Still have a question?</strong>
+                  <p>
+                    Every child is different. Reach out to our care team if you&apos;d like to talk through your child&apos;s needs before booking.
+                  </p>
+                  <div className="faq-support-card__actions">
+                    <button
+                      type="button"
+                      className="btn btn-clc"
+                      onClick={() => openBooking()}
+                    >
+                      Book an evaluation
+                    </button>
+                    <a
+                      href="https://wa.me/919004460650?text=Hello%20CLC%20Team,%20I%20have%20a%20question%20about%20starting%20therapy%20for%20my%20child."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-clc-outline"
+                    >
+                      <i className="bi bi-whatsapp me-2" aria-hidden="true"></i>
+                      WhatsApp us
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal variant="right" className="col-lg-7">
+              <Faq items={faqs} numbered />
+            </Reveal>
+          </div>
         </div>
       </section>
 

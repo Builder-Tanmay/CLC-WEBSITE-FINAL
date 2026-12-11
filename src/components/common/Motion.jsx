@@ -1,6 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 
 const OPTS = { threshold: 0.15, rootMargin: '0px 0px -8% 0px' };
+const EASE = [0.22, 1, 0.36, 1];
+
+const REVEAL_VARIANTS = {
+  up: {
+    hidden: { opacity: 0, y: 22 },
+    visible: { opacity: 1, y: 0 },
+  },
+  left: {
+    hidden: { opacity: 0, x: -24 },
+    visible: { opacity: 1, x: 0 },
+  },
+  right: {
+    hidden: { opacity: 0, x: 24 },
+    visible: { opacity: 1, x: 0 },
+  },
+  zoom: {
+    hidden: { opacity: 0, scale: 0.96 },
+    visible: { opacity: 1, scale: 1 },
+  },
+};
 
 /** True once the element has scrolled into view (fires once). */
 export function useInView(opts = OPTS) {
@@ -30,40 +51,79 @@ export function useInView(opts = OPTS) {
   return [ref, seen];
 }
 
-/** Fade/slide wrapper. variant: up | left | right | zoom. */
-export default function Reveal({ as: Tag = 'div', variant = 'up', delay = 0, className = '', style, children, ...rest }) {
-  const [ref, seen] = useInView();
+/** Smooth scroll-triggered reveal wrapper powered by Motion. variant: up | left | right | zoom. */
+export default function Reveal({
+  as: Tag = 'div',
+  variant = 'up',
+  delay = 0,
+  className = '',
+  style,
+  children,
+  ...rest
+}) {
+  const MotionTag = typeof Tag === 'string' && motion[Tag] ? motion[Tag] : motion.div;
+  const v = REVEAL_VARIANTS[variant] || REVEAL_VARIANTS.up;
+
   return (
-    <Tag
-      ref={ref}
-      data-reveal={variant}
-      className={`${className}${seen ? ' is-visible' : ''}`.trim()}
-      style={{ '--d': `${delay}ms`, ...style }}
+    <MotionTag
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.14 }}
+      variants={v}
+      transition={{
+        duration: 0.56,
+        delay: Math.min(delay, 600) / 1000,
+        ease: EASE,
+      }}
+      className={className}
+      style={style}
       {...rest}
     >
       {children}
-    </Tag>
+    </MotionTag>
   );
 }
 
-/** Heading whose words slide up one by one when scrolled into view. */
+/** Heading whose words glide up one by one when scrolled into view. */
 export function SplitText({ text, as: Tag = 'h2', className = '', delay = 0 }) {
-  const [ref, seen] = useInView();
+  const MotionTag = typeof Tag === 'string' && motion[Tag] ? motion[Tag] : motion.h2;
+  const words = text.split(' ');
+
   return (
-    <Tag
-      ref={ref}
+    <MotionTag
       aria-label={text}
-      className={`split ${className}${seen ? ' is-visible' : ''}`.trim()}
-      style={{ '--d': `${delay}ms` }}
+      className={className}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.25 }}
     >
-      {text.split(' ').map((w, i) => (
+      {words.map((w, i) => (
         <React.Fragment key={i}>
-          <span className="sw" aria-hidden="true">
-            <span style={{ '--i': i }}>{w}</span>
+          <span
+            style={{
+              display: 'inline-block',
+              overflow: 'hidden',
+              verticalAlign: 'bottom',
+            }}
+            aria-hidden="true"
+          >
+            <motion.span
+              style={{ display: 'inline-block' }}
+              variants={{
+                hidden: { opacity: 0, y: '100%' },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={{
+                duration: 0.5,
+                delay: Math.min(delay, 400) / 1000 + i * 0.045,
+                ease: EASE,
+              }}
+            >
+              {w}
+            </motion.span>
           </span>{' '}
         </React.Fragment>
       ))}
-    </Tag>
+    </MotionTag>
   );
 }
-

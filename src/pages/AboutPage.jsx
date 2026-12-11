@@ -74,8 +74,8 @@ export default function AboutPage() {
             <button type="button" className="btn btn-clc btn-lg-clc" onClick={() => openBooking()}>
               Book an evaluation
             </button>
-            <a href="#team" className="btn btn-clc-outline btn-hero-outline btn-lg-clc">
-              Meet the team<i className="bi bi-arrow-down"></i>
+            <a href="#founder" className="btn btn-clc-outline btn-hero-outline btn-lg-clc">
+              Meet Dr. Sumit Shinde<i className="bi bi-arrow-down"></i>
             </a>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default function AboutPage() {
       {/* Vision and mission */}
       <section className="section section--white">
         <div className="container">
-          <SectionHead title="What guides us" />
+          <SectionHead title="Vision & Mission" />
           <div className="row g-4">
             <Reveal className="col-md-6" delay={0}>
               <article className="vm-card">
@@ -158,13 +158,122 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Approach */}
+      {/* About Our Founder – Dr. Sumit Shinde */}
+      <section id="founder" className="section">
+        <div className="container">
+          <SectionHead title="About Our Founder – Dr. Sumit Shinde">
+            Visionary leadership dedicated to empowering children and guiding families since 2013.
+          </SectionHead>
+
+          <div className="row align-items-center g-4 g-lg-5 mb-5">
+            <Reveal variant="left" className="col-lg-5">
+              <div className="row g-3">
+                <div className="col-12">
+                  <div className="about-frame" style={{ aspectRatio: '4/5' }}>
+                    <img
+                      src="/assets/team/dr-sumit-shinde.jpg"
+                      alt="Dr. Sumit Shinde – Founder & Managing Director, Child Learning Centre"
+                      className="w-100 h-100 object-fit-cover object-top"
+                      style={{ objectPosition: 'center top' }}
+                    />
+                  </div>
+                </div>
+                <div className="col-6">
+                  <div className="about-frame" style={{ aspectRatio: '4/3' }}>
+                    <img
+                      src="/assets/team/founder-antariksh-team.jpg"
+                      alt="Dr. Sumit Shinde with the CLC & CRC team at Antariksh 2024"
+                      className="w-100 h-100 object-fit-cover"
+                    />
+                  </div>
+                </div>
+                <div className="col-6">
+                  <div className="about-frame" style={{ aspectRatio: '4/3' }}>
+                    <img
+                      src="/assets/team/clc-play-therapy.jpg"
+                      alt="Play-based pediatric occupational therapy at CLC"
+                      className="w-100 h-100 object-fit-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal variant="right" className="col-lg-7">
+              <span className="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-bold mb-3 d-inline-block">
+                Founder &amp; Managing Director · Pediatric Occupational Therapist
+              </span>
+              <h3 className="h2 mb-3">Dr. Sumit Shinde</h3>
+              <p className="lead text-muted mb-4">
+                Dr. Sumit Shinde is a Pediatric Occupational Therapist and Rehabilitation Consultant with over 17 years of clinical experience. He is the Managing Director of Child Learning Centre (CLC), Child Rehabilitation Centre (CRC), and Stress Management Centre (SMC), and Founder &amp; President of the Child REACT Foundation.
+              </p>
+
+              <div className="row g-3 mb-4">
+                <div className="col-md-6">
+                  <div className="tile p-3 h-100">
+                    <h4 className="h6 text-danger mb-2">
+                      <i className="bi bi-mortarboard me-2" aria-hidden="true"></i>Qualifications &amp; Certifications
+                    </h4>
+                    <ul className="small text-muted mb-0 ps-3">
+                      <li>Pediatric Occupational Therapist &amp; Rehabilitation Consultant</li>
+                      <li>Certified in Sensory Integration Therapy &amp; Brain Gym</li>
+                      <li>Certified in Brief Counselling Therapy</li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="col-md-6">
+                  <div className="tile p-3 h-100">
+                    <h4 className="h6 text-danger mb-2">
+                      <i className="bi bi-briefcase me-2" aria-hidden="true"></i>Clinical Experience
+                    </h4>
+                    <ul className="small text-muted mb-0 ps-3">
+                      <li>17+ years in pediatric rehabilitation &amp; developmental therapy</li>
+                      <li>Specialises in Autism, ADHD, Cerebral Palsy, sensory processing &amp; learning difficulties</li>
+                      <li>Leads multidisciplinary clinical teams across 9 centres in Maharashtra</li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="col-md-6">
+                  <div className="tile p-3 h-100">
+                    <h4 className="h6 text-danger mb-2">
+                      <i className="bi bi-award me-2" aria-hidden="true"></i>Awards &amp; Recognition
+                    </h4>
+                    <ul className="small text-muted mb-0 ps-3">
+                      <li>Indian Icon of the Year (2019) – Times Media Group, Mumbai</li>
+                      <li>Youngest OT Achiever Award (2020) – All India Occupational Therapists’ Association (AIOTA)</li>
+                      <li>2nd Prize, International Inclusion Challenge (2022) – ATOS &amp; GIZ (DRMS Project)</li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="col-md-6">
+                  <div className="tile p-3 h-100">
+                    <h4 className="h6 text-danger mb-2">
+                      <i className="bi bi-signpost-split me-2" aria-hidden="true"></i>Leadership &amp; Outreach
+                    </h4>
+                    <ul className="small text-muted mb-0 ps-3">
+                      <li>Managing Director of CLC, CRC &amp; Stress Management Centre (SMC)</li>
+                      <li>Founder &amp; President of Child REACT Foundation for disability awareness &amp; inclusion</li>
+                      <li>Expanded care across Mumbai, Navi Mumbai, Thane, Nagpur &amp; Nashik</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" className="btn btn-clc" onClick={() => openBooking()}>
+                Book a consultation with our team
+              </button>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Expertise & Approach */}
       <section className="section section--journey">
         <div className="container">
           <Reveal className="text-center mb-5">
             <div className="journey-badge">
               <span className="journey-badge-dot"></span>
-              <span>Growing Together</span>
+              <span>Our Expertise &amp; Approach</span>
             </div>
             <h2 className="journey-title">Every child's journey is unique</h2>
             <p className="journey-subtitle">
